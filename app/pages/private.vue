@@ -12,7 +12,7 @@
  *     and a URL travels the moment it is shared, so `noindex` below is what
  *     actually keeps it out of results.
  */
-import { privateHobbies } from '~/data/profile'
+import { privateHobby } from '~/data/profile'
 
 useScrollReveal()
 
@@ -48,7 +48,22 @@ useHead({
       <PrivateManual />
     </section>
 
-    <HobbySection v-for="hobby in privateHobbies" :key="hobby.id" :hobby="hobby" />
+    <!--
+      Written out rather than looped, because each one has a different body.
+      `privateHobbies` keeps the order for the drawer and the navbar; this has
+      to match it, the same way `index.vue` matches `SECTION_IDS`.
+    -->
+    <HobbySection :hobby="privateHobby.airsoft">
+      <AirsoftScope />
+    </HobbySection>
+
+    <HobbySection :hobby="privateHobby.whisky">
+      <WhiskyShelf />
+    </HobbySection>
+
+    <HobbySection :hobby="privateHobby.darts">
+      <DartsBoard />
+    </HobbySection>
   </div>
 </template>
 
