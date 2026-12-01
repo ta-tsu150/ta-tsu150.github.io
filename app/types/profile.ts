@@ -170,6 +170,50 @@ export interface PrivateIntro {
   readonly paragraphs: readonly string[]
 }
 
+/** One row of the owner's-manual spec table on `/private`. */
+export interface ManualEntry {
+  /** The left column. Short — it is set in the display face and letterspaced. */
+  readonly term: string
+  readonly value: string
+}
+
+/**
+ * The mock owner's manual under the introduction on `/private`.
+ *
+ * The joke is the format, not any one line, so the shape matters more than the
+ * words: a model number, a spec table and a list of warnings is what makes it
+ * read as a manual at a glance, before a word of it is read.
+ */
+export interface Manual {
+  /** Stands in for a model number. */
+  readonly model: string
+  /** The revision line, e.g. `REV. 2026.12`. */
+  readonly revision: string
+  readonly spec: readonly ManualEntry[]
+  /** Printed under 使用上の注意. */
+  readonly warnings: readonly string[]
+}
+
+/**
+ * One hobby section on `/private`.
+ *
+ * Deliberately thin. Each of these is meant to end up with a shape of its own
+ * — a drawn shelf, a dartboard, a scope — and a field for every one of those
+ * would be a template that fights the thing it is for. What is here is only
+ * what every section needs whatever it becomes: somewhere to link to, a
+ * heading, and an opening to read before the shape arrives.
+ */
+export interface Hobby {
+  /** The section's `id`, and its anchor in the drawer. */
+  readonly id: string
+  /** The heading. English, like every other section title on the site. */
+  readonly title: string
+  /** The small line above the opening, in Japanese. */
+  readonly kicker: string
+  /** The opening paragraph. */
+  readonly lead: string
+}
+
 /** Everything the page renders, in one place. */
 export interface Profile {
   readonly handle: string

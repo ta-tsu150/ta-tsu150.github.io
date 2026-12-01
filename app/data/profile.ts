@@ -4,7 +4,14 @@
  * the config is checked against the Node tsconfig, where the `~` alias is
  * not mapped — through that path the aliased form does not resolve.
  */
-import type { GallerySlide, NavGroup, PrivateIntro, Profile } from '../types/profile'
+import type {
+  GallerySlide,
+  Hobby,
+  Manual,
+  NavGroup,
+  PrivateIntro,
+  Profile,
+} from '../types/profile'
 
 /*
  * Exported because `nuxt.config.ts` needs it too, for the `sameAs` field of
@@ -452,6 +459,103 @@ export const privateIntro: PrivateIntro = {
       + '確かめるため。要らなければこの要素ごと消してください。',
   ],
 }
+
+/*
+ * The mock owner's manual under the introduction.
+ *
+ * 仮の内容。形式が本体なので、行数と語調だけ本番に寄せてある。
+ */
+export const privateManual: Manual = {
+  model: 'TATSUYA-ICHINO',
+  revision: 'REV. 2026.12',
+  spec: [
+    { term: '品番', value: 'TATSUYA-ICHINO' },
+    { term: '電源', value: 'カフェイン（別売）' },
+    { term: '動作環境', value: '静かな場所を推奨' },
+    { term: '同梱物', value: '本体 / 趣味数点 / 未読の本' },
+    { term: '起動時間', value: '個体差あり' },
+  ],
+  warnings: [
+    '直射日光を避けて保管してください',
+    '仕事の話を入力すると別のページに遷移します',
+  ],
+}
+
+/*
+ * The hobby sections, in the order they appear on the page.
+ *
+ * Photographs first, words last: the airsoft pictures are the strongest
+ * material here and the darts picture is 580px wide, so reading down the page
+ * moves steadily from looking to reading rather than falling off a cliff at
+ * the end.
+ *
+ * Each of these is meant to grow a shape of its own — see
+ * `Docs/design/private-page-ideas-2026-11-24.md`. `HobbySection` renders the
+ * heading and a plain card until one arrives, and takes a slot to replace the
+ * card when it does, so nothing here has to be rewritten to specialise one.
+ *
+ * 文章はすべて仮。
+ */
+export const privateHobbies: readonly Hobby[] = [
+  {
+    id: 'airsoft',
+    title: 'Airsoft',
+    kicker: 'サバイバルゲーム',
+    lead: 'ここにサバゲーの話が入ります。',
+  },
+  {
+    id: 'whisky',
+    title: 'Whisky',
+    kicker: 'ウイスキー',
+    lead: 'ここにウイスキーの話が入ります。',
+  },
+  {
+    id: 'motorcycles',
+    title: 'Motorcycles',
+    kicker: 'バイク',
+    lead: 'ここにバイクの話が入ります。',
+  },
+  {
+    id: 'darts',
+    title: 'Darts',
+    kicker: 'ダーツ',
+    lead: 'ここにダーツの話が入ります。',
+  },
+]
+
+/**
+ * Every section on `/private`, top to bottom.
+ *
+ * The fixed three are listed by hand and the hobbies are read from the array
+ * above, so adding a hobby puts it in the page, in the drawer and in the
+ * navbar's active-section tracking at once, in the one order.
+ */
+export const PRIVATE_SECTION_IDS: readonly string[] = [
+  'private',
+  'intro',
+  'manual',
+  ...privateHobbies.map((hobby) => hobby.id),
+]
+
+/**
+ * The drawer on `/private`.
+ *
+ * Unlike `awayNavGroups`, this page has sections of its own worth jumping
+ * between, so it gets in-page anchors like the index — plus the route home,
+ * which an unlinked page needs more than any other.
+ */
+export const privateNavGroups: readonly NavGroup[] = [
+  {
+    items: [
+      { label: 'Top', href: '#private' },
+      { label: 'Introduction', href: '#intro' },
+      { label: 'Manual', href: '#manual' },
+      ...privateHobbies.map((hobby) => ({ label: hobby.title, href: `#${hobby.id}` })),
+    ],
+  },
+  { items: [{ label: 'Home', href: '/' }] },
+  EXTERNAL_GROUP,
+]
 
 export const navGroups: readonly NavGroup[] = [
   {

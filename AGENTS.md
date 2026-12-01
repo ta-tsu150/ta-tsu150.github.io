@@ -29,9 +29,16 @@ CI（`.github/workflows/deploy.yml`）は型チェックと Lint をビルドの
 - セクションの順番は `app/pages/index.vue`・`SECTION_IDS`・`navGroups` の3か所で揃える
 - ページを増やしたら `nitro.prerender.routes` に足す。`crawlLinks` はリンクを辿って見つける
   仕組みなので、どこからもリンクしないページ（`/private` がそれ）は生成されず 404 になる
-- ドロワーの中身はルートで変わる。インデックスは `navGroups`（ページ内アンカー）、それ以外は
-  `awayNavGroups`（トップへ戻るルート）。アンカーはインデックス専用なので、別ページで出すと
-  押しても何も起きないリンクが並ぶ
+- ドロワーの中身はルートで変わる。アンカーはそのページ専用なので、別ページで出すと押しても
+  何も起きないリンクが並ぶ。`NavDrawer` の `GROUPS_BY_ROUTE` に載っているルートは自前の
+  一覧（`/` は `navGroups`、`/private` は `privateNavGroups`）、載っていないルートは
+  `awayNavGroups`（トップへ戻るだけ）
+- `/private` のセクション順は `app/pages/private.vue` と `PRIVATE_SECTION_IDS` の2か所で揃える。
+  趣味セクションは `privateHobbies` から並ぶので、1つ足せばページ・ドロワー・ナビバーの
+  現在地表示に同時に入る
+- 趣味セクションは `HobbySection` が section 要素・id・見出しだけを持ち、中身はスロット。
+  既定のスロットは素のカードで、各趣味に固有の形（棚・盤・スコープ）ができたら差し込んで
+  置き換える。案は `Docs/design/private-page-ideas-2026-11-24.md`
 - `<title>`・`description`・`og:*`・構造化データは `nuxt.config.ts` が `profile` を import して
   組み立てる。肩書きの出どころは `profile.role`・`profile.tagline` の1か所だけ（以前は3通りに
   食い違っていた）。`app.vue` の `useSeoMeta` に移さないこと——`error.vue` は `app.vue` を
