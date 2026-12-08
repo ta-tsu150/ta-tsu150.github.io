@@ -16,7 +16,7 @@ const GROUPS_BY_ROUTE: Readonly<Record<string, readonly NavGroup[]>> = {
 }
 
 const route = useRoute()
-const groups = computed(() => GROUPS_BY_ROUTE[route.path] ?? awayNavGroups)
+const groups = computed(() => GROUPS_BY_ROUTE[routeKey(route.path)] ?? awayNavGroups)
 
 const props = defineProps<{
   /** Id of the section currently in view, for the active highlight. */

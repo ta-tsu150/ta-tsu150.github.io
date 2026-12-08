@@ -13,14 +13,14 @@ const IDS_BY_ROUTE: Readonly<Record<string, readonly string[]>> = {
 
 const route = useRoute()
 
-const activeId = useActiveSection(() => IDS_BY_ROUTE[route.path] ?? [])
+const activeId = useActiveSection(() => IDS_BY_ROUTE[routeKey(route.path)] ?? [])
 const isDrawerOpen = ref(false)
 
 /*
  * `#hero` only exists on the index. Everywhere else the brand is the way
  * back to it, which is what a reader expects of it anyway.
  */
-const brandHref = computed(() => (route.path === '/' ? '#hero' : '/'))
+const brandHref = computed(() => (routeKey(route.path) === '/' ? '#hero' : '/'))
 
 /**
  * Handed to the drawer so its focus trap can treat this button as part of the

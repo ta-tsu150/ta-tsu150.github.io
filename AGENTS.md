@@ -33,6 +33,9 @@ CI（`.github/workflows/deploy.yml`）は型チェックと Lint をビルドの
   何も起きないリンクが並ぶ。`NavDrawer` の `GROUPS_BY_ROUTE` に載っているルートは自前の
   一覧（`/` は `navGroups`、`/private` は `privateNavGroups`）、載っていないルートは
   `awayNavGroups`（トップへ戻るだけ）
+- ルートをキーに何かを引くときは `routeKey()` を通す。生成物は `private/index.html` なので
+  配信側の URL は `/private/`、`npm run dev` は `/private` を返す。素の `route.path` で比較すると
+  dev では動いて生成物で死ぬ（ドロワー・現在地表示・背景色の3つが同時にそれで壊れた）
 - `/private` のセクション順は `app/pages/private.vue` と `PRIVATE_SECTION_IDS` の2か所で揃える。
   趣味セクションは `privateHobbies` から並ぶので、1つ足せばページ・ドロワー・ナビバーの
   現在地表示に同時に入る
@@ -50,6 +53,13 @@ CI（`.github/workflows/deploy.yml`）は型チェックと Lint をビルドの
 
 - Tailwind や UI ライブラリは使っていない。素の CSS とスコープ付き `<style>` だけ
 - 色はすべて `app/assets/css/main.css` のトークンから取る（ダークが基準、`:root[data-theme='light']` で上書き）。コンポーネントに色を直書きしない
+  - 例外は「その物体の色」。ダーツ盤の黒・生成り・赤・緑と、棚の瓶の琥珀がそれで、
+    テーマが変わっても変わらない。盤はコンポーネントの CSS、瓶は `profile.ts` のデータ
+  - `/private` の趣味セクションごとの背景色（`--hue-*`）はトークン。ダークの落ち着いた土色は
+    明るい地の上では灰色の汚れにしか見えず、**テーマごとに別の値が要る**ため
+- 背景の blob の色は `--blob-a`/`-b`/`-c`。`@property` で `<color>` として登録してあるので
+  遷移する（登録しない custom property は文字列扱いでパッと切り替わる）。どのセクションが
+  どの色かは `BackgroundBlobs` の `[data-hue]` ルールだけが決める
 - グローバル CSS は `app/app.vue` の `<style>` から `@import` する。HTML にインライン化させるためなので、`nuxt.config.ts` の `css:` に戻さない
 - `-webkit-backdrop-filter` と `backdrop-filter` を並べるときは、必ず prefixed を先に書く。ミニファイアが2つを1つに畳んで後ろだけを残し、現行 Chrome は prefixed を解釈しないため、逆順だと指定ごと消える
 - スクロール表示の状態は class ではなく `data-revealed` 属性で持つ（理由は `app/utils/reveal.ts`）
