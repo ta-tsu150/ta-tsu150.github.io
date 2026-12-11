@@ -1,13 +1,22 @@
 <script setup lang="ts">
-import { awayNavGroups, navGroups } from '~/data/profile'
+import type { NavGroup } from '~/types/profile'
+import { awayNavGroups, navGroups, privateNavGroups } from '~/data/profile'
 
 /*
- * The index's list is in-page anchors. On any other route those point at
- * sections that are not there, so the drawer would open onto six links that
- * do nothing; `awayNavGroups` offers a route back instead.
+ * A page's anchors only mean something on that page. The index's list points
+ * at sections no other route has, so opening the drawer elsewhere would offer
+ * six links that do nothing.
+ *
+ * Each route with sections of its own brings its own list; anything not named
+ * here has none, and `awayNavGroups` offers the route back instead.
  */
+const GROUPS_BY_ROUTE: Readonly<Record<string, readonly NavGroup[]>> = {
+  '/': navGroups,
+  '/private': privateNavGroups,
+}
+
 const route = useRoute()
-const groups = computed(() => (route.path === '/' ? navGroups : awayNavGroups))
+const groups = computed(() => GROUPS_BY_ROUTE[routeKey(route.path)] ?? awayNavGroups)
 
 const props = defineProps<{
   /** Id of the section currently in view, for the active highlight. */

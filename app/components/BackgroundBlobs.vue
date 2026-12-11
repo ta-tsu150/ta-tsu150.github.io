@@ -1,12 +1,36 @@
 <script setup lang="ts">
+import { PRIVATE_SECTION_IDS } from '~/data/profile'
+
 /** Purely decorative animated gradient blobs behind the page content. */
 const blobs = ref<HTMLElement | null>(null)
 
 usePointerParallax(blobs)
+
+/*
+ * On `/private` the blobs take the colour of whatever section is being read.
+ *
+ * The id goes out as an attribute and the stylesheet decides what it means.
+ * The colours have to differ between the themes — the dark theme's muted
+ * earth tones read as a grey wash on near-white paper, with no hue left in
+ * them — and a value that changes with the theme belongs with the theme.
+ * Sections the stylesheet has no rule for keep the site's own palette.
+ *
+ * Tracked with the same `useActiveSection` the navbar uses, so the background
+ * and the drawer's highlight can never disagree about where the reader is.
+ *
+ * It is handed every section on the page, not just the three with a colour:
+ * the composable falls back to the first id it was given when the reader is
+ * above all of them, which is right for a list that starts at the top of the
+ * page and wrong for a subset. Passing only the coloured ones put the first
+ * hobby's green behind the slideshow, the introduction and the manual.
+ */
+const route = useRoute()
+const sectionIds = computed(() => (routeKey(route.path) === '/private' ? PRIVATE_SECTION_IDS : []))
+const activeId = useActiveSection(sectionIds)
 </script>
 
 <template>
-  <div ref="blobs" class="blobs" aria-hidden="true">
+  <div ref="blobs" class="blobs" :data-hue="activeId" aria-hidden="true">
     <div class="bg-blob blob-1" />
     <div class="bg-blob blob-2" />
     <div class="bg-blob blob-3" />
@@ -36,6 +60,50 @@ usePointerParallax(blobs)
  * enough that the blobs lag well behind the cursor, which is the difference
  * between a background that leans and one that follows.
  */
+/*
+ * The defaults, and the only place the colours transition.
+ *
+ * Declared here rather than on each blob because a registered custom property
+ * animates on the element whose declaration changes: one transition on the
+ * container carries all three, and the blobs inherit the interpolated value
+ * every frame.
+ *
+ * Deliberately not switched off under `prefers-reduced-motion`. That setting
+ * is about movement, and a colour easing from one hue to another over a
+ * second does not move anything — snapping between them would be the harsher
+ * of the two. The `.bg-blob` rule below still drops its own motion.
+ */
+.blobs {
+  --blob-a: var(--accent);
+  --blob-b: var(--accent-3);
+  --blob-c: var(--accent-2);
+  transition: --blob-a 1.1s ease, --blob-b 1.1s ease, --blob-c 1.1s ease;
+}
+
+/*
+ * Which section ids have a colour is decided here and nowhere else. An id
+ * with no rule simply keeps the defaults above, so `/private` opens in the
+ * site's own palette and only takes a subject's colour once the reader is
+ * inside one of those sections.
+ */
+.blobs[data-hue='airsoft'] {
+  --blob-a: var(--hue-airsoft-a);
+  --blob-b: var(--hue-airsoft-b);
+  --blob-c: var(--hue-airsoft-c);
+}
+
+.blobs[data-hue='whisky'] {
+  --blob-a: var(--hue-whisky-a);
+  --blob-b: var(--hue-whisky-b);
+  --blob-c: var(--hue-whisky-c);
+}
+
+.blobs[data-hue='darts'] {
+  --blob-a: var(--hue-darts-a);
+  --blob-b: var(--hue-darts-b);
+  --blob-c: var(--hue-darts-c);
+}
+
 .bg-blob {
   position: fixed;
   border-radius: 50%;
@@ -88,7 +156,7 @@ usePointerParallax(blobs)
   --depth: 1;
   width: 500px;
   height: 500px;
-  background: var(--accent);
+  background: var(--blob-a);
   top: -100px;
   right: -100px;
   animation: float-1 26s linear infinite;
@@ -98,7 +166,7 @@ usePointerParallax(blobs)
   --depth: 0.66;
   width: 400px;
   height: 400px;
-  background: var(--accent-3);
+  background: var(--blob-b);
   bottom: 10%;
   left: -80px;
   animation: float-2 31s linear infinite;
@@ -108,7 +176,7 @@ usePointerParallax(blobs)
   --depth: 0.42;
   width: 350px;
   height: 350px;
-  background: var(--accent-2);
+  background: var(--blob-c);
   top: 50%;
   right: 20%;
   animation: float-3 37s linear infinite;

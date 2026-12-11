@@ -73,6 +73,39 @@
  * gradient, and only a typed custom property interpolates. Declared here rather
  * than in the component because `@property` is global regardless of scoping.
  */
+/*
+ * The three background blobs' colours.
+ *
+ * Registered so they can be transitioned: an unregistered custom property is
+ * a string as far as the engine is concerned, so swapping one would snap. As
+ * `<color>` they interpolate, which is what lets `/private` drift from the
+ * page's own palette into a section's and back without a frame loop.
+ *
+ * `inherits: true` so the three blobs can read them off their container, and
+ * so one declaration on that container transitions all of them.
+ *
+ * No `var(--accent)` fallback is possible once a property is registered — it
+ * always has a value, so `var()` never reaches its fallback. The defaults are
+ * declared on `.blobs` instead.
+ */
+@property --blob-a {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --blob-b {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --blob-c {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
 @property --moon-bite-x {
   syntax: '<length>';
   inherits: false;
@@ -133,6 +166,26 @@
 
   /* Background blobs read as glow here, so they can be strong. */
   --blob-opacity: 0.4;
+
+  /*
+   * What the blobs turn towards in each `/private` hobby section. Three per
+   * subject, one for each blob; `BackgroundBlobs` picks a set by id.
+   *
+   * Here they sit on near-black at 0.4 and read as a glow, so muted earth
+   * tones are enough — the light theme needs quite different values, which is
+   * the reason these are tokens rather than data.
+   */
+  --hue-airsoft-a: #4b6b3a;
+  --hue-airsoft-b: #6f6a35;
+  --hue-airsoft-c: #3f5c3a;
+
+  --hue-whisky-a: #9a6a24;
+  --hue-whisky-b: #c08a33;
+  --hue-whisky-c: #6e4616;
+
+  --hue-darts-a: #8e2f2c;
+  --hue-darts-b: #b24a42;
+  --hue-darts-c: #5f2422;
   /* De-emphasis for non-matching Works cards: darken away from the page. */
   --muted-filter: saturate(0.4) brightness(0.82);
 }
@@ -179,6 +232,29 @@
   --shadow-float: 0 6px 24px rgba(30, 41, 59, 0.12);
 
   --on-accent-veil: rgba(0, 0, 0, 0.18);
+
+  /*
+   * The same three subjects, repitched for a near-white page.
+   *
+   * A muted earth tone behind light paper is not a colour, it is dirt: the
+   * dark theme's values were measured here and read as a grey wash with no
+   * hue in them at all. These are stronger and lighter, in the same register
+   * as this theme's own accents, which are also brighter than the dark
+   * theme's for the same reason.
+   */
+  --hue-airsoft-a: #5f8f35;
+  --hue-airsoft-b: #93942c;
+  --hue-airsoft-c: #3f7f4d;
+
+  /* Deeper than the obvious amber: thinned to 0.34 over near-white, a bright
+     one loses most of its chroma and comes back as beige. */
+  --hue-whisky-a: #b06c04;
+  --hue-whisky-b: #d4900f;
+  --hue-whisky-c: #7f4404;
+
+  --hue-darts-a: #cf3a2c;
+  --hue-darts-b: #e8564a;
+  --hue-darts-c: #9c2420;
 
   /*
    * Still lower than the dark theme's 0.4, but no longer half of it.

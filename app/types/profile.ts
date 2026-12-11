@@ -170,6 +170,103 @@ export interface PrivateIntro {
   readonly paragraphs: readonly string[]
 }
 
+/** One row of the owner's-manual spec table on `/private`. */
+export interface ManualEntry {
+  /** The left column. Short — it is set in the display face and letterspaced. */
+  readonly term: string
+  readonly value: string
+}
+
+/**
+ * The mock owner's manual under the introduction on `/private`.
+ *
+ * The joke is the format, not any one line, so the shape matters more than the
+ * words: a model number, a spec table and a list of warnings is what makes it
+ * read as a manual at a glance, before a word of it is read.
+ */
+export interface Manual {
+  /** Stands in for a model number. */
+  readonly model: string
+  /** The revision line, e.g. `REV. 2026.12`. */
+  readonly revision: string
+  readonly spec: readonly ManualEntry[]
+  /** Printed under 使用上の注意. */
+  readonly warnings: readonly string[]
+}
+
+/**
+ * One hobby section on `/private`.
+ *
+ * Deliberately thin. Each of these is meant to end up with a shape of its own
+ * — a drawn shelf, a dartboard, a scope — and a field for every one of those
+ * would be a template that fights the thing it is for. What is here is only
+ * what every section needs whatever it becomes: somewhere to link to, a
+ * heading, and an opening to read before the shape arrives.
+ */
+export interface Hobby {
+  /** The section's `id`, and its anchor in the drawer. */
+  readonly id: string
+  /** The heading. English, like every other section title on the site. */
+  readonly title: string
+  /** The small line above the opening, in Japanese. */
+  readonly kicker: string
+  /** The opening paragraph. */
+  readonly lead: string
+}
+
+/** One piece of kit in the airsoft loadout. */
+export interface GearItem {
+  readonly label: string
+  readonly value: string
+}
+
+/**
+ * The airsoft section's shape: a photograph seen through a scope, and the
+ * loadout beside it.
+ */
+export interface Airsoft {
+  /** Path under `public/`, 16:9. The circle is cut out of the middle of it. */
+  readonly photo: string
+  readonly alt: string
+  readonly loadout: readonly GearItem[]
+}
+
+/** One bottle on the drawn shelf. */
+export interface Bottle {
+  readonly name: string
+  /**
+   * The glass colour. The shelf shades this into a body and a neck, so it
+   * wants to be the mid-tone of the bottle rather than its darkest part.
+   */
+  readonly tone: string
+  /** Shown under the shelf while this bottle is the chosen one. */
+  readonly note: string
+}
+
+/**
+ * The whisky section's shape: a shelf drawn in CSS rather than photographed.
+ *
+ * The photographs of the real shelf are 889x1024 and 975x750, too small for
+ * anything the width of this page. What they hold is a list, though, so the
+ * material is really data wearing a photograph — hence drawing it.
+ */
+export interface Shelf {
+  /** Top shelf first. */
+  readonly rows: readonly (readonly Bottle[])[]
+}
+
+/** A dartboard segment worth pointing at, by the id the board gives it. */
+export interface DartPick {
+  /** `T20`, `D16`, `S19`, `BULL` — matches `buildDartboard`. */
+  readonly id: string
+  readonly note: string
+}
+
+/** The darts section's shape: the board, with a few segments called out. */
+export interface Darts {
+  readonly picks: readonly DartPick[]
+}
+
 /** Everything the page renders, in one place. */
 export interface Profile {
   readonly handle: string

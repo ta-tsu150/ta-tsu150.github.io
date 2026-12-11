@@ -4,7 +4,17 @@
  * the config is checked against the Node tsconfig, where the `~` alias is
  * not mapped — through that path the aliased form does not resolve.
  */
-import type { GallerySlide, NavGroup, PrivateIntro, Profile } from '../types/profile'
+import type {
+  Airsoft,
+  Darts,
+  GallerySlide,
+  Hobby,
+  Manual,
+  NavGroup,
+  PrivateIntro,
+  Profile,
+  Shelf,
+} from '../types/profile'
 
 /*
  * Exported because `nuxt.config.ts` needs it too, for the `sameAs` field of
@@ -452,6 +462,180 @@ export const privateIntro: PrivateIntro = {
       + '確かめるため。要らなければこの要素ごと消してください。',
   ],
 }
+
+/*
+ * The mock owner's manual under the introduction.
+ *
+ * 仮の内容。形式が本体なので、行数と語調だけ本番に寄せてある。
+ */
+export const privateManual: Manual = {
+  model: 'TATSUYA-ICHINO',
+  revision: 'REV. 2026.12',
+  spec: [
+    { term: '品番', value: 'TATSUYA-ICHINO' },
+    { term: '電源', value: 'カフェイン（別売）' },
+    { term: '動作環境', value: '静かな場所を推奨' },
+    { term: '同梱物', value: '本体 / 趣味数点 / 未読の本' },
+    { term: '起動時間', value: '個体差あり' },
+  ],
+  warnings: [
+    '直射日光を避けて保管してください',
+    '仕事の話を入力すると別のページに遷移します',
+  ],
+}
+
+/*
+ * The hobby sections, in the order they appear on the page.
+ *
+ * Photographs first, words last: the airsoft pictures are the strongest
+ * material here and the darts picture is 580px wide, so reading down the page
+ * moves steadily from looking to reading rather than falling off a cliff at
+ * the end.
+ *
+ * Each of these is meant to grow a shape of its own — see
+ * `Docs/design/private-page-ideas-2026-11-24.md`. `HobbySection` renders the
+ * heading and a plain card until one arrives, and takes a slot to replace the
+ * card when it does, so nothing here has to be rewritten to specialise one.
+ *
+ * 文章はすべて仮。
+ */
+const AIRSOFT: Hobby = {
+  id: 'airsoft',
+  title: 'Airsoft',
+  kicker: 'サバイバルゲーム',
+  lead: 'ここにサバゲーの話が入ります。',
+}
+
+const WHISKY: Hobby = {
+  id: 'whisky',
+  title: 'Whisky',
+  kicker: 'ウイスキー',
+  lead: 'ここにウイスキーの話が入ります。',
+}
+
+const DARTS: Hobby = {
+  id: 'darts',
+  title: 'Darts',
+  kicker: 'ダーツ',
+  lead: 'ここにダーツの話が入ります。',
+}
+
+/**
+ * Display order. The drawer and the navbar's active-section tracking read
+ * this, and `private.vue` places the sections in the same order by hand.
+ */
+export const privateHobbies: readonly Hobby[] = [AIRSOFT, WHISKY, DARTS]
+
+/**
+ * The same three by name.
+ *
+ * `private.vue` places them one at a time, because each has a body of its own
+ * and a loop has nowhere to put that. Looking one up out of the array above
+ * would type as possibly-missing and read as an index; this does neither, and
+ * still has only one copy of the data.
+ */
+export const privateHobby = { airsoft: AIRSOFT, whisky: WHISKY, darts: DARTS } as const
+
+/*
+ * The airsoft section's shape. 装備は仮。
+ *
+ * Not `sniper.jpg`, which is already the slideshow's first slide — the same
+ * picture twice within a screen of itself reads as a mistake.
+ */
+export const privateAirsoft: Airsoft = {
+  photo: '/images/private/handgun.jpg',
+  alt: 'キャップとサングラスを着けて、ハンドガンを両手で構えている様子',
+  loadout: [
+    { label: '主武装', value: '——' },
+    { label: '副武装', value: '——' },
+    { label: '光学機器', value: '——' },
+    { label: '装備重量', value: '——' },
+  ],
+}
+
+/*
+ * The drawn shelf. 銘柄と感想は仮。
+ *
+ * `tone` is the glass colour at its middle; the component shades it darker at
+ * the edges and lighter down one side to make a body out of it. Amber through
+ * to near-black is the range the real shelf covers.
+ */
+export const privateShelf: Shelf = {
+  rows: [
+    [
+      { name: 'Bottle A', tone: '#8a4b12', note: 'ここに感想が入ります。' },
+      { name: 'Bottle B', tone: '#c9832c', note: 'ここに感想が入ります。' },
+      { name: 'Bottle C', tone: '#6d3a0e', note: 'ここに感想が入ります。' },
+      { name: 'Bottle D', tone: '#b06a1e', note: 'ここに感想が入ります。' },
+      { name: 'Bottle E', tone: '#d59b41', note: 'ここに感想が入ります。' },
+      { name: 'Bottle F', tone: '#7a4010', note: 'ここに感想が入ります。' },
+    ],
+    [
+      { name: 'Bottle G', tone: '#a85f1b', note: 'ここに感想が入ります。' },
+      { name: 'Bottle H', tone: '#5e3410', note: 'ここに感想が入ります。' },
+      { name: 'Bottle I', tone: '#cf9138', note: 'ここに感想が入ります。' },
+      { name: 'Bottle J', tone: '#93531a', note: 'ここに感想が入ります。' },
+      { name: 'Bottle K', tone: '#e0ac55', note: 'ここに感想が入ります。' },
+    ],
+    [
+      { name: 'Bottle L', tone: '#6b3b12', note: 'ここに感想が入ります。' },
+      { name: 'Bottle M', tone: '#bb7a27', note: 'ここに感想が入ります。' },
+      { name: 'Bottle N', tone: '#8f5016', note: 'ここに感想が入ります。' },
+      { name: 'Bottle O', tone: '#d9a349', note: 'ここに感想が入ります。' },
+      { name: 'Bottle P', tone: '#5a3210', note: 'ここに感想が入ります。' },
+      { name: 'Bottle Q', tone: '#a66419', note: 'ここに感想が入ります。' },
+    ],
+  ],
+}
+
+/*
+ * The dartboard's called-out segments. 文言は仮。
+ *
+ * The ids have to match what `utils/dartboard.ts` builds, or the segment is
+ * simply never highlighted — there is nothing to fail loudly here, so check
+ * the board after editing.
+ */
+export const privateDarts: Darts = {
+  picks: [
+    { id: 'T20', note: 'ここに狙う理由が入ります。' },
+    { id: 'T19', note: 'ここに狙う理由が入ります。' },
+    { id: 'D16', note: 'ここに狙う理由が入ります。' },
+  ],
+}
+
+/**
+ * Every section on `/private`, top to bottom.
+ *
+ * The fixed three are listed by hand and the hobbies are read from the array
+ * above, so adding a hobby puts it in the page, in the drawer and in the
+ * navbar's active-section tracking at once, in the one order.
+ */
+export const PRIVATE_SECTION_IDS: readonly string[] = [
+  'private',
+  'intro',
+  'manual',
+  ...privateHobbies.map((hobby) => hobby.id),
+]
+
+/**
+ * The drawer on `/private`.
+ *
+ * Unlike `awayNavGroups`, this page has sections of its own worth jumping
+ * between, so it gets in-page anchors like the index — plus the route home,
+ * which an unlinked page needs more than any other.
+ */
+export const privateNavGroups: readonly NavGroup[] = [
+  {
+    items: [
+      { label: 'Top', href: '#private' },
+      { label: 'Introduction', href: '#intro' },
+      { label: 'Manual', href: '#manual' },
+      ...privateHobbies.map((hobby) => ({ label: hobby.title, href: `#${hobby.id}` })),
+    ],
+  },
+  { items: [{ label: 'Home', href: '/' }] },
+  EXTERNAL_GROUP,
+]
 
 export const navGroups: readonly NavGroup[] = [
   {

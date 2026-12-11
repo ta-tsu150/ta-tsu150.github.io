@@ -1,15 +1,26 @@
 <script setup lang="ts">
-import { profile, SECTION_IDS } from '~/data/profile'
+import { PRIVATE_SECTION_IDS, profile, SECTION_IDS } from '~/data/profile'
 
-const activeId = useActiveSection(SECTION_IDS)
+/*
+ * Which page's sections to follow. This component outlives a client-side
+ * route change, so the list has to be reactive — hard-coding the index's ids
+ * left the drawer highlighting nothing once `/private` grew sections.
+ */
+const IDS_BY_ROUTE: Readonly<Record<string, readonly string[]>> = {
+  '/': SECTION_IDS,
+  '/private': PRIVATE_SECTION_IDS,
+}
+
+const route = useRoute()
+
+const activeId = useActiveSection(() => IDS_BY_ROUTE[routeKey(route.path)] ?? [])
 const isDrawerOpen = ref(false)
 
 /*
  * `#hero` only exists on the index. Everywhere else the brand is the way
  * back to it, which is what a reader expects of it anyway.
  */
-const route = useRoute()
-const brandHref = computed(() => (route.path === '/' ? '#hero' : '/'))
+const brandHref = computed(() => (routeKey(route.path) === '/' ? '#hero' : '/'))
 
 /**
  * Handed to the drawer so its focus trap can treat this button as part of the
