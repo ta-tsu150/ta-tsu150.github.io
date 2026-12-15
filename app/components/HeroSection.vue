@@ -13,7 +13,7 @@ const nameChars = Array.from(profile.name)
 <template>
   <section id="hero" class="hero" aria-labelledby="hero-name">
     <div class="hero-content">
-      <p class="hero-greeting">Welcome</p>
+      <p class="hero-greeting">Welcome to</p>
 
       <!--
         Both lines sit inside the heading so assistive technology reads one
