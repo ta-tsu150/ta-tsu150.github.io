@@ -545,7 +545,9 @@ export const playgroundApps: readonly PlaygroundApp[] = [
     id: 'private',
     name: 'Private',
     blurb: 'まだ作ってる',
-    tone: '#d97706',
+    icon: '/images/apps/private.png',
+    iconFit: 'full',
+    tone: '#818cf8',
   },
   {
     id: 'terraclue',

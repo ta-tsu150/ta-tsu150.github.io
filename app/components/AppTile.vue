@@ -30,17 +30,26 @@ const label = computed(() => `${app.name} — ${app.blurb}`)
     :aria-label="app.href ? label : undefined"
     :style="{ '--tone': app.tone }"
   >
-    <span class="icon" :class="{ full: app.iconFit === 'full' }">
-      <NuxtImg
-        v-if="app.icon"
-        :src="app.icon"
-        alt=""
-        width="192"
-        height="192"
-        densities="x1"
-        loading="lazy"
-      />
-      <span v-else class="initial" aria-hidden="true">{{ app.id.charAt(0).toUpperCase() }}</span>
+    <!--
+      The badge is a sibling of the icon, not a child of it. A finished icon
+      clips to the tile's corner with `overflow: hidden`, and a chip inside
+      that box is clipped along with it — which is exactly what happened: the
+      first version had `準備中` sliced off at the icon's edge.
+    -->
+    <span class="icon-slot">
+      <span class="icon" :class="{ full: app.iconFit === 'full' }">
+        <NuxtImg
+          v-if="app.icon"
+          :src="app.icon"
+          alt=""
+          width="192"
+          height="192"
+          densities="x1"
+          loading="lazy"
+        />
+        <span v-else class="initial" aria-hidden="true">{{ app.id.charAt(0).toUpperCase() }}</span>
+      </span>
+
       <span v-if="!app.href" class="badge">準備中</span>
     </span>
 
@@ -68,18 +77,25 @@ const label = computed(() => `${app.name} — ${app.blurb}`)
  * its contrast against a field made from its own colour, and an app with no
  * glyph yet gets the same field with its initial drawn on it.
  */
-.icon {
+/*
+ * An icon has a size. The cell is allowed to be wider than this — on a phone
+ * it is 164px, which is what lets the line underneath stay on one line — but
+ * a 164px square stops reading as an icon and starts reading as a card, so
+ * the drawing stops growing and the label keeps the width.
+ *
+ * The size lives here rather than on `.icon` so that the badge can be placed
+ * against the icon's corner without sitting inside the box that clips it.
+ */
+.icon-slot {
   position: relative;
+  width: 100%;
+  max-width: 120px;
+}
+
+.icon {
   display: grid;
   place-items: center;
   width: 100%;
-  /*
-   * An icon has a size. The cell is allowed to be wider than this — on a
-   * phone it is 164px, which is what lets the line underneath stay on one
-   * line — but a 164px square stops reading as an icon and starts reading as
-   * a card, so the drawing stops growing and the label keeps the width.
-   */
-  max-width: 120px;
   aspect-ratio: 1;
   /* Not 50%: a circle is an avatar, and the squircle is what reads as an app. */
   border-radius: 24%;
@@ -166,8 +182,19 @@ const label = computed(() => `${app.name} — ${app.blurb}`)
   cursor: default;
 }
 
-.soon .icon {
-  opacity: 0.5;
+/*
+ * Grey, not faded.
+ *
+ * `opacity` was the first attempt and it was wrong twice over: this icon is a
+ * light tile, so dropping it to half let the dark page through and left a
+ * muddy smear where the point had been that it is the light-theme twin of the
+ * one beside it. Desaturating keeps it crisp and legible and still says, at a
+ * glance, that it is not live yet. On the image rather than the box, so that
+ * a finished icon keeps the `drop-shadow` the same property would replace.
+ */
+.soon .icon img,
+.soon .icon .initial {
+  filter: grayscale(1);
 }
 
 .soon .name,
