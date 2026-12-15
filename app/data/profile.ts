@@ -4,7 +4,7 @@
  * the config is checked against the Node tsconfig, where the `~` alias is
  * not mapped — through that path the aliased form does not resolve.
  */
-import type { GallerySlide, NavGroup, PrivateIntro, Profile } from '../types/profile'
+import type { GallerySlide, NavGroup, PlaygroundApp, PrivateIntro, Profile } from '../types/profile'
 
 /*
  * Exported because `nuxt.config.ts` needs it too, for the `sameAs` field of
@@ -395,8 +395,21 @@ export const SECTION_IDS = [
  * moment the navbar has routes to carry, which would mean building the bar
  * twice.
  */
-const EXTERNAL_GROUP: NavGroup = {
-  items: [{ label: 'GitHub', href: GITHUB_URL, external: true }],
+/*
+ * Everything that is not the page you are on: the second route, then the way
+ * off the site entirely. It renders under the divider, below whichever list
+ * of anchors the current page contributed.
+ *
+ * `Playground` is a route and `GitHub` leaves the site, so they are not the
+ * same kind of link — but they answer the same question, which is where else
+ * there is to go, and a divider between two items would be louder than the
+ * difference it marks.
+ */
+const ELSEWHERE_GROUP: NavGroup = {
+  items: [
+    { label: 'Playground', href: '/playground' },
+    { label: 'GitHub', href: GITHUB_URL, external: true },
+  ],
 }
 
 /**
@@ -467,7 +480,7 @@ export const navGroups: readonly NavGroup[] = [
       ...(CONTACT_FORM_ID ? [{ label: 'Contact', href: '#contact' }] : []),
     ],
   },
-  EXTERNAL_GROUP,
+  ELSEWHERE_GROUP,
 ]
 
 /**
@@ -480,5 +493,47 @@ export const navGroups: readonly NavGroup[] = [
  */
 export const awayNavGroups: readonly NavGroup[] = [
   { items: [{ label: 'Home', href: '/' }] },
-  EXTERNAL_GROUP,
+  ELSEWHERE_GROUP,
+]
+
+/**
+ * The Playground grid.
+ *
+ * Adding an app is adding one object here — the page, the drawer entry and
+ * the grid all read from this array, and nothing else has to be touched.
+ *
+ * `href` is a path, not an absolute URL. Each of these is a GitHub Project
+ * Pages site under the same account, so it is served from this very origin at
+ * `/<repo>/`; writing the full address would only break the day the domain
+ * changes.
+ */
+export const playgroundApps: readonly PlaygroundApp[] = [
+  /*
+   * This site, first on the shelf.
+   *
+   * It is reachable from the brand and from the drawer's `Home` already, so
+   * this tile adds no route. It is here because the grid is meant to hold
+   * everything that was built, and leaving out the one thing the visitor is
+   * standing on would make the list quietly incomplete.
+   *
+   * Its icon is the favicon, which is already a finished app icon — hence
+   * `iconFit: 'full'`.
+   */
+  {
+    id: 'portfolio',
+    name: 'Portfolio',
+    href: '/',
+    blurb: 'このサイトのトップ',
+    icon: '/images/favicon-192.png',
+    iconFit: 'full',
+    tone: '#818cf8',
+  },
+  {
+    id: 'terraclue',
+    name: 'TerraClue',
+    href: '/terraclue/',
+    blurb: '風景から場所を当てる',
+    icon: '/images/apps/terraclue.svg',
+    tone: '#1f74b0',
+  },
 ]

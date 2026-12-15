@@ -29,6 +29,18 @@ CI（`.github/workflows/deploy.yml`）は型チェックと Lint をビルドの
 - セクションの順番は `app/pages/index.vue`・`SECTION_IDS`・`navGroups` の3か所で揃える
 - ページを増やしたら `nitro.prerender.routes` に足す。`crawlLinks` はリンクを辿って見つける
   仕組みなので、どこからもリンクしないページ（`/private` がそれ）は生成されず 404 になる
+- 同じアカウントの別リポジトリ（GitHub Pages の Project Pages）へのリンクは `/<repo>/` で
+  同一オリジンになるため、`crawlLinks` が「このサイトのページ」だと思って追いかけ、生成に
+  失敗してビルドごと落ちる（`npm run generate` が exit 2、CI はデプロイしない）。
+  `nitro.prerender.ignore` に入れる。Playground の分は `playgroundApps` の `href` から
+  導いているので、アプリを足すときに config を触る必要はない。ただし **`ignore` は前方一致**。
+  自サイトのルート（`/` など）を混ぜると全ルートが除外され、`Prerendered 0 routes` で
+  **HTML が1枚も無い `.output/public` を吐いたまま exit 0 する**。型チェックも Lint も
+  ビルドも緑のまま空のサイトがデプロイされるので、`nuxt.config.ts` の `isOwnRoute()` で
+  自ルートを除いている。ここを触ったら生成ルート数を必ず見ること
+- Playground のタイルは `playgroundApps` に1オブジェクト足すだけで増える。`icon` を省くと
+  頭文字のタイルになるので、アイコンが無くても公開できる。個人制作は Works に混ぜない——
+  Works は顧客名も URL も伏せる前提で書かれていて、並べると「リンクが無い」が欠落に見える
 - ドロワーの中身はルートで変わる。インデックスは `navGroups`（ページ内アンカー）、それ以外は
   `awayNavGroups`（トップへ戻るルート）。アンカーはインデックス専用なので、別ページで出すと
   押しても何も起きないリンクが並ぶ

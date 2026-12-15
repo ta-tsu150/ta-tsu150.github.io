@@ -1,5 +1,23 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { GITHUB_URL, profile } from './app/data/profile'
+import { GITHUB_URL, playgroundApps, profile } from './app/data/profile'
+
+/**
+ * Every page this site generates itself.
+ *
+ * `crawlLinks` finds pages by following links, so a page nothing links to is
+ * never generated and the deployed site answers it with the SPA 404.
+ * `/private` is deliberately unlinked, so it has to be named. `/playground`
+ * is linked from the drawer and would be crawled either way; it is named
+ * anyway, because the day that entry is reworded should not also be the day
+ * the page stops being generated.
+ */
+const OWN_ROUTES = ['/', '/private', '/playground']
+
+/** Whether a link leads to a page of this site rather than out of it. */
+function isOwnRoute(href: string): boolean {
+  const path = href.length > 1 && href.endsWith('/') ? href.slice(0, -1) : href
+  return OWN_ROUTES.includes(path)
+}
 
 const SITE_URL = 'https://ta-tsu150.github.io/'
 
@@ -57,8 +75,32 @@ export default defineNuxtConfig({
        * to is never generated and the deployed site answers it with the SPA
        * 404. `/private` is deliberately unlinked, so it has to be named here.
        * Any future page in the same position needs the same line.
+       *
+       * `/playground` is linked from the drawer, so the crawler would reach it
+       * either way. It is named anyway: the day that entry is reworded or
+       * moved should not also be the day the page stops being generated.
        */
-      routes: ['/', '/private'],
+      routes: OWN_ROUTES,
+      /*
+       * The Playground tiles mostly point at other GitHub Pages projects of
+       * the same account, served from this very origin at `/<repo>/`. To the
+       * crawler that is indistinguishable from a page of this site, so it
+       * followed `/terraclue/`, got the SPA 404, and failed the whole build —
+       * `npm run generate` exited 2 and CI would have refused to deploy.
+       *
+       * Derived from the data, so adding an app stays a single object in
+       * `playgroundApps` and never also needs a line in this file.
+       *
+       * The site's own routes have to be taken back out, and that is not a
+       * tidiness point. `ignore` matches by *prefix*, so the moment the grid
+       * gained a tile for this site — `href: '/'` — every route in the build
+       * matched it. `npm run generate` then reported `Prerendered 0 routes`,
+       * wrote `.output/public` with no HTML in it at all, and exited 0: type
+       * check, lint and build all green, and a dead site deployed.
+       */
+      ignore: playgroundApps
+        .map((app) => app.href)
+        .filter((href) => !isOwnRoute(href)),
     },
   },
 

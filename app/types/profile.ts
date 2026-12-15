@@ -170,6 +170,55 @@ export interface PrivateIntro {
   readonly paragraphs: readonly string[]
 }
 
+/**
+ * One tile on the Playground grid.
+ *
+ * These are personal side projects, which is what keeps them off the Works
+ * list: a Works entry is client work with the client filed off, so it carries
+ * no name and no link on purpose. These carry both, and a visitor who cannot
+ * press them has been shown the wrong thing.
+ */
+export interface PlaygroundApp {
+  /** Stable key for the grid; also the fallback tile's initial. */
+  readonly id: string
+  readonly name: string
+  /**
+   * Where the tile goes. Project Pages live under the same origin as this
+   * site (`/terraclue/`), so these are paths rather than absolute URLs — but
+   * they are still a plain `<a>`, because the target is a separate app and
+   * handing it to the router would only produce a 404 inside this one.
+   */
+  readonly href: string
+  /** One line under the name. Short: the tile is roughly 120px wide. */
+  readonly blurb: string
+  /**
+   * The glyph, under `public/images/apps/`. Omit it and the tile draws the
+   * initial instead, so an app can go up before its icon is drawn.
+   */
+  readonly icon?: string
+  /**
+   * What `icon` actually is.
+   *
+   * `glyph`, the default, is a mark with nothing behind it — a favicon's
+   * pin or letterform — which the tile stands on a field tinted from `tone`.
+   * `full` is an icon that is already finished, square and rounded, with its
+   * own background: this site's own favicon is one. It fills the tile
+   * instead, because a finished icon shrunk onto a second field reads as a
+   * picture of an icon, and its transparent corners would let that field show
+   * through as four pale wedges.
+   */
+  readonly iconFit?: 'glyph' | 'full'
+  /**
+   * The app's own colour, the way the dartboard's green is its own: it comes
+   * from the app, not from this site's palette, and it does not follow the
+   * theme. The tile tints a near-white field with it and draws the initial in
+   * it, so one value covers both kinds of tile.
+   */
+  readonly tone: string
+  /** Marks a tile as unfinished, so something can be shown before it is done. */
+  readonly wip?: boolean
+}
+
 /** Everything the page renders, in one place. */
 export interface Profile {
   readonly handle: string
