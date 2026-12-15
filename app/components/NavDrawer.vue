@@ -44,7 +44,28 @@ useFocusTrap(panel, isOpen, {
  * panel.
  */
 function setBackgroundLocked(locked: boolean): void {
+  /*
+   * Reserve the scrollbar's gutter for as long as the lock hides it.
+   *
+   * `overflow: hidden` takes the scrollbar away, and the content spreads into
+   * the space it held: centred text slides sideways and the fixed navbar
+   * grows, every time the menu opens. `scrollbar-gutter: stable` holds that
+   * space — see the rule in `main.css` — but only while it is needed. Asking
+   * for it on a page with no scrollbar would *take* 15px rather than keep
+   * them, which is the same jump in the other direction, so the measurement
+   * has to happen here and before the lock goes on.
+   */
+  if (locked) {
+    const hasScrollbar = window.innerWidth > document.documentElement.clientWidth
+    document.documentElement.toggleAttribute('data-scroll-locked', hasScrollbar)
+  }
+
   document.body.style.overflow = locked ? 'hidden' : ''
+
+  if (!locked) {
+    document.documentElement.removeAttribute('data-scroll-locked')
+  }
+
   document.querySelectorAll('main, footer')
     .forEach(el => el.toggleAttribute('inert', locked))
 }

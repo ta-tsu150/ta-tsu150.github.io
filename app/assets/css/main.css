@@ -202,16 +202,34 @@
   --muted-filter: saturate(0.35) brightness(1.04) contrast(0.93);
 }
 
-html {
-  /*
-   * Keep the scrollbar's gutter reserved at all times. The drawer locks
-   * scrolling with `body { overflow: hidden }`, which removes the scrollbar and
-   * widens the viewport by its width — centred content jumps sideways and the
-   * fixed navbar grows every time the menu opens.
-   *
-   * No JS fallback: platforms that still lack `scrollbar-gutter` are the ones
-   * using zero-width overlay scrollbars, where there is nothing to compensate.
-   */
+/*
+ * The scrollbar's gutter, reserved only while the drawer holds it open.
+ *
+ * This used to be unconditional, which kept the width constant but charged
+ * every page a strip it could not use: the gutter is taken out of the root's
+ * content box, so the full-bleed bands — the navbar and the footer — stopped
+ * about 15px short of the window and left raw background beside them. On a
+ * page long enough to scroll the scrollbar fills that strip and nobody sees
+ * it. `/playground` is short enough not to scroll, and there it read as a
+ * band cut off at the right.
+ *
+ * Nothing can be widened to cover it, which is worth recording: measured in
+ * Chromium, `100vw` resolves to the gutter-reduced width too (1385 in a
+ * 1400px window), and a fixed element's containing block is reduced with it.
+ * The gutter is outside everything's reach, so the only fix is not to reserve
+ * it when it is not needed.
+ *
+ * It is needed in exactly one moment: `NavDrawer` locks the page with
+ * `body { overflow: hidden }`, which takes the scrollbar away and lets the
+ * content spread into the space it held. The drawer sets the attribute below
+ * as it locks, and only when there was a scrollbar to lose — reserving the
+ * gutter on a page that never had one would cause the very jump this is here
+ * to prevent.
+ *
+ * Opening the drawer is already JavaScript's job, so there is no fallback to
+ * lose by deciding this in JavaScript too.
+ */
+html[data-scroll-locked] {
   scrollbar-gutter: stable;
 }
 
