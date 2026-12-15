@@ -5,7 +5,12 @@ useInPageAnchors()
 </script>
 
 <template>
-  <div>
+  <!--
+    `app-shell` is a flex column so the footer sits at the bottom of a window
+    a short page cannot fill. The blobs and the skip link are out of flow
+    (`fixed` and `absolute`), so neither becomes a flex item.
+  -->
+  <div class="app-shell">
     <a href="#main" class="skip-link">本文へスキップ</a>
     <BackgroundBlobs />
     <SiteNavbar />

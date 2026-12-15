@@ -230,6 +230,49 @@ body {
 }
 
 /*
+ * Holds the footer at the bottom of the window on a page too short to reach
+ * it on its own.
+ *
+ * `body` has been at least a viewport tall all along, but nothing inside it
+ * was told to fill that height, so a short page left the footer stranded
+ * partway down with the page background below it. It went unnoticed because
+ * every page here was longer than the window — the index and `/private` both
+ * run to several screens. `/playground` is the first one that is not, and it
+ * showed the gap immediately.
+ *
+ * `flex: 1 0 auto` rather than `flex: 1`: the latter also sets a zero basis,
+ * and the whole point is that long pages must keep their own height.
+ */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/*
+ * A separate rule, not a second `min-height` under the one above.
+ *
+ * Declaring the pair together is the trap this file already carries a warning
+ * about for `backdrop-filter`: the minifier folds two declarations of one
+ * property into the last, so the `100vh` fallback would not survive the
+ * build. `@supports` keeps them in different rules, where it cannot.
+ *
+ * `svh` is the window with the mobile toolbars showing, which is the state a
+ * page this short is always in — it never scrolls, so the toolbars never
+ * retract. `dvh` would be the same height here and would additionally invite
+ * a reflow every time they moved.
+ */
+@supports (min-height: 100svh) {
+  .app-shell {
+    min-height: 100svh;
+  }
+}
+
+.app-shell > main {
+  flex: 1 0 auto;
+}
+
+/*
  * Every heading, plus the small letterspaced labels and the nav, which are
  * Latin by nature and read as display type rather than as prose: the brand,
  * the hero's WELCOME and PORTFOLIO, the role line, the Works dates and the
