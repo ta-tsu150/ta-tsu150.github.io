@@ -449,6 +449,30 @@ h3,
   transform: translateY(30px);
 }
 
+/*
+ * The opt-in version, for content that is neither a card, a timeline item nor
+ * a heading — a lone paragraph, a tile in a grid.
+ *
+ * The other four selectors in `useScrollReveal`'s list each name a component
+ * that happens to exist. A page built out of anything else got no entrance at
+ * all: `/playground` opened with its heading fading up and the line and the
+ * icons under it already sitting there, which read as the animation having
+ * failed halfway.
+ *
+ * `--reveal-index` staggers a row. It is a plain number, multiplied here into
+ * a delay, so a grid can hand each child its position and nothing else needs
+ * to know how long the step is. Unset, it is zero and this is a plain fade.
+ */
+.reveal {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: calc(var(--reveal-index, 0) * 70ms);
+}
+
+.reveal-enabled .reveal:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
 /* ===== Buttons ===== */
 /*
  * Works on a `<button>` as well as an `<a>`.
@@ -784,6 +808,7 @@ h3,
 
   .reveal-enabled .glass-card:not([data-revealed]),
   .reveal-enabled .section-title:not([data-revealed]),
+  .reveal-enabled .reveal:not([data-revealed]),
   .reveal-enabled .timeline-item:not([data-revealed]) {
     opacity: 1 !important;
     transform: none !important;

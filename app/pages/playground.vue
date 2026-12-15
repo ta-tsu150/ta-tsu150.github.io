@@ -30,7 +30,7 @@ useHead({
     <section id="playground" class="section" aria-labelledby="playground-title">
       <SectionHeading id="playground-title" as="h1" title="Playground" />
 
-      <p class="lead">
+      <p class="lead reveal">
         仕事とは関係なく、思いついたときに作っているものです。アイコンを押すとそのまま開きます。
       </p>
 

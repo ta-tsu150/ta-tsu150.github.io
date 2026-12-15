@@ -1,9 +1,16 @@
-/** Elements that fade/slide in once they enter the viewport. */
+/**
+ * Elements that fade/slide in once they enter the viewport.
+ *
+ * The first four name components. `.reveal` is the opt-in for everything
+ * else — a paragraph, a grid item — and its styles are in `main.css` beside
+ * the others.
+ */
 const DEFAULT_SELECTORS = [
   '.glass-card',
   '.timeline-item',
   '.section-title',
   '.gallery',
+  '.reveal',
 ] as const
 
 /**

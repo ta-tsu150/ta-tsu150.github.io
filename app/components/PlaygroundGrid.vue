@@ -9,7 +9,17 @@ import { playgroundApps } from '~/data/profile'
     otherwise announce.
   -->
   <ul class="grid">
-    <li v-for="app in playgroundApps" :key="app.id">
+    <!--
+      Each tile is its own reveal target, a step behind the one before it, so
+      a filling grid arrives as a row rather than as one block. With a single
+      app the stagger is simply zero.
+    -->
+    <li
+      v-for="(app, i) in playgroundApps"
+      :key="app.id"
+      class="reveal"
+      :style="{ '--reveal-index': i }"
+    >
       <AppTile :app="app" />
     </li>
   </ul>
