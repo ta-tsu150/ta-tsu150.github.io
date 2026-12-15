@@ -102,6 +102,11 @@ CI（`.github/workflows/deploy.yml`）は型チェックと Lint をビルドの
   作り方と、元写真をリポジトリに入れない理由は `app/assets/private-gallery.md`
 - SNS 共有用の `public/images/og.jpg` は `app/assets/og-source.png` から生成する。手順と
   計測値は隣の `og-source.md`。載せる肩書きは `profile.role`・`profile.tagline` と揃える
+- README の図は `.github/images/architecture.mjs` が SVG を組み立てて PNG まで書き出す。
+  構成を変えたら `node .github/images/architecture.mjs` で作り直す。手順と、SVG ではなく
+  PNG を貼っている理由は隣の `README.md`。`tools/` ではなくここに置いているのは、PNG を
+  コミットする以上それを作る側も残さないと描き直せないから。`.github/` は Pages に配信
+  されないので、サイトの表示には影響しない
 
 ## 公開してよい情報
 
