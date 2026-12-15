@@ -1,5 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { GITHUB_URL, profile } from './app/data/profile'
+import { GITHUB_URL, playgroundApps, profile } from './app/data/profile'
 
 const SITE_URL = 'https://ta-tsu150.github.io/'
 
@@ -57,8 +57,25 @@ export default defineNuxtConfig({
        * to is never generated and the deployed site answers it with the SPA
        * 404. `/private` is deliberately unlinked, so it has to be named here.
        * Any future page in the same position needs the same line.
+       *
+       * `/playground` is linked from the drawer, so the crawler would reach it
+       * either way. It is named anyway: the day that entry is reworded or
+       * moved should not also be the day the page stops being generated.
        */
-      routes: ['/', '/private'],
+      routes: ['/', '/private', '/playground'],
+      /*
+       * The Playground tiles point at other GitHub Pages projects of the same
+       * account, which are served from this very origin at `/<repo>/`. To the
+       * crawler that is indistinguishable from a page of this site, so it
+       * followed `/terraclue/`, got the SPA 404, and failed the whole build —
+       * `npm run generate` exited 2 and CI would have refused to deploy.
+       *
+       * Derived from the data rather than listed here, so adding an app stays
+       * a single object in `playgroundApps` and never also needs a line in
+       * this file. `ignore` matches by prefix, hence the trailing slash being
+       * harmless.
+       */
+      ignore: playgroundApps.map((app) => app.href),
     },
   },
 
