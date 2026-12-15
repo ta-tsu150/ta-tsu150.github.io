@@ -31,7 +31,7 @@ useHead({
       <SectionHeading id="playground-title" as="h1" title="Playground" />
 
       <p class="lead reveal">
-        仕事とは関係なく、思いついたときに作っているものです。アイコンを押すとそのまま開きます。
+        成果物の一覧。主の気分で増えたり減ったりします。
       </p>
 
       <PlaygroundGrid />
