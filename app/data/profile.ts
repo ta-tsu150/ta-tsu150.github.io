@@ -508,6 +508,26 @@ export const awayNavGroups: readonly NavGroup[] = [
  * changes.
  */
 export const playgroundApps: readonly PlaygroundApp[] = [
+  /*
+   * This site, first on the shelf.
+   *
+   * It is reachable from the brand and from the drawer's `Home` already, so
+   * this tile adds no route. It is here because the grid is meant to hold
+   * everything that was built, and leaving out the one thing the visitor is
+   * standing on would make the list quietly incomplete.
+   *
+   * Its icon is the favicon, which is already a finished app icon — hence
+   * `iconFit: 'full'`.
+   */
+  {
+    id: 'portfolio',
+    name: 'Portfolio',
+    href: '/',
+    blurb: 'このサイトのトップ',
+    icon: '/images/favicon-192.png',
+    iconFit: 'full',
+    tone: '#818cf8',
+  },
   {
     id: 'terraclue',
     name: 'TerraClue',

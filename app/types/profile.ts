@@ -197,6 +197,18 @@ export interface PlaygroundApp {
    */
   readonly icon?: string
   /**
+   * What `icon` actually is.
+   *
+   * `glyph`, the default, is a mark with nothing behind it — a favicon's
+   * pin or letterform — which the tile stands on a field tinted from `tone`.
+   * `full` is an icon that is already finished, square and rounded, with its
+   * own background: this site's own favicon is one. It fills the tile
+   * instead, because a finished icon shrunk onto a second field reads as a
+   * picture of an icon, and its transparent corners would let that field show
+   * through as four pale wedges.
+   */
+  readonly iconFit?: 'glyph' | 'full'
+  /**
    * The app's own colour, the way the dartboard's green is its own: it comes
    * from the app, not from this site's palette, and it does not follow the
    * theme. The tile tints a near-white field with it and draws the initial in

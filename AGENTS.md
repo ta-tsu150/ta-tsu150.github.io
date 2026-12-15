@@ -33,7 +33,11 @@ CI（`.github/workflows/deploy.yml`）は型チェックと Lint をビルドの
   同一オリジンになるため、`crawlLinks` が「このサイトのページ」だと思って追いかけ、生成に
   失敗してビルドごと落ちる（`npm run generate` が exit 2、CI はデプロイしない）。
   `nitro.prerender.ignore` に入れる。Playground の分は `playgroundApps` の `href` から
-  導いているので、アプリを足すときに config を触る必要はない
+  導いているので、アプリを足すときに config を触る必要はない。ただし **`ignore` は前方一致**。
+  自サイトのルート（`/` など）を混ぜると全ルートが除外され、`Prerendered 0 routes` で
+  **HTML が1枚も無い `.output/public` を吐いたまま exit 0 する**。型チェックも Lint も
+  ビルドも緑のまま空のサイトがデプロイされるので、`nuxt.config.ts` の `isOwnRoute()` で
+  自ルートを除いている。ここを触ったら生成ルート数を必ず見ること
 - Playground のタイルは `playgroundApps` に1オブジェクト足すだけで増える。`icon` を省くと
   頭文字のタイルになるので、アイコンが無くても公開できる。個人制作は Works に混ぜない——
   Works は顧客名も URL も伏せる前提で書かれていて、並べると「リンクが無い」が欠落に見える

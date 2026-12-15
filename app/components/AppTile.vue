@@ -18,13 +18,13 @@ const label = computed(() => `${app.name} — ${app.blurb}`)
     it look for a page of this site called `/terraclue/` and render the 404.
   -->
   <a class="tile" :href="app.href" :aria-label="label" :style="{ '--tone': app.tone }">
-    <span class="icon">
+    <span class="icon" :class="{ full: app.iconFit === 'full' }">
       <NuxtImg
         v-if="app.icon"
         :src="app.icon"
         alt=""
-        width="72"
-        height="72"
+        width="192"
+        height="192"
         densities="x1"
         loading="lazy"
       />
@@ -78,13 +78,43 @@ const label = computed(() => `${app.name} — ${app.blurb}`)
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     var(--shadow-float);
-  transition: translate 0.18s ease, scale 0.12s ease, box-shadow 0.18s ease;
+  transition:
+    translate 0.18s ease,
+    scale 0.12s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
 }
 
 .icon img {
   width: 56%;
   height: 56%;
   object-fit: contain;
+}
+
+/*
+ * A finished icon brings its own background, so the field underneath it is
+ * removed rather than drawn behind it.
+ *
+ * It also brings its own corners, which are not these. Measured from the
+ * alpha channel, this site's favicon rounds at 37px of 192 — 19.3%, against
+ * the 24% the drawn tiles use — and side by side the difference reads as one
+ * icon sitting squarer than the other. Clipping to the shared radius settles
+ * it for every icon that will ever be dropped in here, whatever its author
+ * chose.
+ *
+ * The shadow moves to `drop-shadow` so that it follows that clipped shape;
+ * `box-shadow` would trace the square box and show at the corners.
+ */
+.icon.full {
+  background: none;
+  box-shadow: none;
+  overflow: hidden;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.38));
+}
+
+.icon.full img {
+  width: 100%;
+  height: 100%;
 }
 
 .initial {
@@ -101,6 +131,12 @@ const label = computed(() => `${app.name} — ${app.blurb}`)
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     var(--shadow-lifted);
+}
+
+.tile:hover .icon.full,
+.tile:focus-visible .icon.full {
+  box-shadow: none;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
 }
 
 /* The press. Shorter than the lift, so it answers the finger immediately. */
@@ -146,6 +182,7 @@ const label = computed(() => `${app.name} — ${app.blurb}`)
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
 
 @media (prefers-reduced-motion: reduce) {
   .icon {
