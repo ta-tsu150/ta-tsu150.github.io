@@ -16,8 +16,20 @@ const label = computed(() => `${app.name} — ${app.blurb}`)
     A plain `<a>`, not `<NuxtLink>`. The target is a separate application that
     happens to share this origin, so handing the path to the router would make
     it look for a page of this site called `/terraclue/` and render the 404.
+
+    With no `href` it is not a link at all, rather than a link that declines
+    to go anywhere: nothing to tab to, nothing to announce as a destination,
+    no address in the markup. The badge is what says why, and it is real text
+    so that it is read out along with the name.
   -->
-  <a class="tile" :href="app.href" :aria-label="label" :style="{ '--tone': app.tone }">
+  <component
+    :is="app.href ? 'a' : 'div'"
+    class="tile"
+    :class="{ soon: !app.href }"
+    :href="app.href"
+    :aria-label="app.href ? label : undefined"
+    :style="{ '--tone': app.tone }"
+  >
     <span class="icon" :class="{ full: app.iconFit === 'full' }">
       <NuxtImg
         v-if="app.icon"
@@ -29,12 +41,12 @@ const label = computed(() => `${app.name} — ${app.blurb}`)
         loading="lazy"
       />
       <span v-else class="initial" aria-hidden="true">{{ app.id.charAt(0).toUpperCase() }}</span>
-      <span v-if="app.wip" class="wip">WIP</span>
+      <span v-if="!app.href" class="badge">準備中</span>
     </span>
 
     <span class="name">{{ app.name }}</span>
     <span class="blurb">{{ app.blurb }}</span>
-  </a>
+  </component>
 </template>
 
 <style scoped>
@@ -125,7 +137,7 @@ const label = computed(() => `${app.name} — ${app.blurb}`)
   color: var(--tone);
 }
 
-.tile:hover .icon,
+.tile:not(.soon):hover .icon,
 .tile:focus-visible .icon {
   translate: 0 -4px;
   box-shadow:
@@ -133,30 +145,57 @@ const label = computed(() => `${app.name} — ${app.blurb}`)
     var(--shadow-lifted);
 }
 
-.tile:hover .icon.full,
+.tile:not(.soon):hover .icon.full,
 .tile:focus-visible .icon.full {
   box-shadow: none;
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
 }
 
 /* The press. Shorter than the lift, so it answers the finger immediately. */
-.tile:active .icon {
+.tile:not(.soon):active .icon {
   translate: 0;
   scale: 0.94;
 }
 
-.wip {
+/*
+ * Faded, and not because it is decoration: it is the one tile that does
+ * nothing, and it should look unavailable before anyone tries it rather than
+ * after. The cursor stays an arrow for the same reason.
+ */
+.soon {
+  cursor: default;
+}
+
+.soon .icon {
+  opacity: 0.5;
+}
+
+.soon .name,
+.soon .blurb {
+  opacity: 0.7;
+}
+
+/*
+ * A quiet chip rather than a bright one. It reports a state, and the greens
+ * and pinks in this palette all read as something having succeeded.
+ */
+.badge {
   position: absolute;
-  top: -6px;
-  right: -6px;
-  padding: 2px 7px;
+  /*
+   * The corner, not under the icon: the name sits 10px below it, and a chip
+   * centred on that edge lands on top of the word it is describing.
+   */
+  top: -8px;
+  right: -10px;
+  padding: 2px 8px;
   border-radius: 999px;
-  background: var(--accent-2);
-  color: var(--on-accent);
-  font-family: var(--font-display);
-  font-size: 0.6rem;
+  border: 1px solid var(--glass-border);
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  line-height: 1.6;
+  white-space: nowrap;
 }
 
 .name {

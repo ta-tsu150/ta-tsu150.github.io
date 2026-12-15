@@ -187,8 +187,12 @@ export interface PlaygroundApp {
    * site (`/terraclue/`), so these are paths rather than absolute URLs — but
    * they are still a plain `<a>`, because the target is a separate app and
    * handing it to the router would only produce a 404 inside this one.
+   *
+   * Omitted while there is nowhere to send anyone yet. The tile then draws
+   * itself as a plain element rather than a link — not a link that refuses
+   * to work — and says so on its face.
    */
-  readonly href: string
+  readonly href?: string
   /** One line under the name. Short: the tile is roughly 120px wide. */
   readonly blurb: string
   /**
@@ -215,8 +219,6 @@ export interface PlaygroundApp {
    * it, so one value covers both kinds of tile.
    */
   readonly tone: string
-  /** Marks a tile as unfinished, so something can be shown before it is done. */
-  readonly wip?: boolean
 }
 
 /** Everything the page renders, in one place. */

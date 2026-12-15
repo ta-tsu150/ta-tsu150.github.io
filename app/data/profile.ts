@@ -528,6 +528,25 @@ export const playgroundApps: readonly PlaygroundApp[] = [
     iconFit: 'full',
     tone: '#818cf8',
   },
+  /*
+   * No `href`, on purpose, and not an oversight to tidy up.
+   *
+   * `/private` is still being built, and it is also the page this repository
+   * deliberately does not link to — see `nitro.prerender.routes`. Giving this
+   * tile an address would do both at once: hand visitors a half-built page,
+   * and put the one URL that was never meant to be advertised into the markup
+   * of a page that is. Its owner has accepted that typing the address still
+   * works; that is a different thing from publishing it.
+   *
+   * Add the `href` when the page is ready, and the tile becomes a link with
+   * nothing else to change.
+   */
+  {
+    id: 'private',
+    name: 'Private',
+    blurb: 'まだ作ってる',
+    tone: '#d97706',
+  },
   {
     id: 'terraclue',
     name: 'TerraClue',

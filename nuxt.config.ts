@@ -100,7 +100,7 @@ export default defineNuxtConfig({
        */
       ignore: playgroundApps
         .map((app) => app.href)
-        .filter((href) => !isOwnRoute(href)),
+        .filter((href): href is string => !!href && !isOwnRoute(href)),
     },
   },
 
