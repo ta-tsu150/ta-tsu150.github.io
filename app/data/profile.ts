@@ -557,4 +557,20 @@ export const playgroundApps: readonly PlaygroundApp[] = [
     icon: '/images/apps/terraclue.svg',
     tone: '#1f74b0',
   },
+  /*
+   * No `href` yet: the game is still being built, and `/pond-simu/` is not
+   * serving anything worth arriving at. Adding the address later is the only
+   * change needed — the badge and the grey icon follow from its absence.
+   *
+   * The icon is a copy of the game's own `public/favicon.svg`, which calls
+   * itself provisional. A copy does not follow the original, so when that one
+   * is redrawn this file has to be re-copied; the same is true of TerraClue's.
+   */
+  {
+    id: 'pond-simu',
+    name: 'pond-simu',
+    blurb: '池の鯉にエサをやる',
+    icon: '/images/apps/pond-simu.svg',
+    tone: '#123c4a',
+  },
 ]
