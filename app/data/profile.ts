@@ -562,15 +562,19 @@ export const playgroundApps: readonly PlaygroundApp[] = [
    * serving anything worth arriving at. Adding the address later is the only
    * change needed — the badge and the grey icon follow from its absence.
    *
-   * The icon is a copy of the game's own `public/favicon.svg`, which calls
-   * itself provisional. A copy does not follow the original, so when that one
-   * is redrawn this file has to be re-copied; the same is true of TerraClue's.
+   * The icon is a copy of the game's own `public/icon-192.png`, a finished
+   * app icon drawn edge to edge — hence `iconFit: 'full'`. A copy does not
+   * follow its original, so redrawing it there means re-copying here; the
+   * same is true of TerraClue's.
+   *
+   * The blurb is the game's own tagline, so the shelf and the game agree.
    */
   {
     id: 'pond-simu',
     name: 'pond-simu',
-    blurb: '池の鯉にエサをやる',
-    icon: '/images/apps/pond-simu.svg',
+    blurb: 'コイにエサやるだけ',
+    icon: '/images/apps/pond-simu.png',
+    iconFit: 'full',
     tone: '#123c4a',
   },
 ]
