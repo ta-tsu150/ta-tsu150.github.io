@@ -558,9 +558,10 @@ export const playgroundApps: readonly PlaygroundApp[] = [
     tone: '#1f74b0',
   },
   /*
-   * No `href` yet: the game is still being built, and `/pond-simu/` is not
-   * serving anything worth arriving at. Adding the address later is the only
-   * change needed — the badge and the grey icon follow from its absence.
+   * Like TerraClue, this lives in its own repository and is served from the
+   * same account, so `/pond-simu/` looks like a route of this site to the
+   * prerenderer. `nuxt.config.ts` derives `prerender.ignore` from the hrefs
+   * here, which keeps the crawler out of it; nothing there needs editing.
    *
    * The icon is a copy of the game's own `public/icon-192.png`, a finished
    * app icon drawn edge to edge — hence `iconFit: 'full'`. A copy does not
@@ -572,6 +573,7 @@ export const playgroundApps: readonly PlaygroundApp[] = [
   {
     id: 'pond-simu',
     name: 'pond-simu',
+    href: '/pond-simu/',
     blurb: 'コイにエサやるだけ',
     icon: '/images/apps/pond-simu.png',
     iconFit: 'full',
